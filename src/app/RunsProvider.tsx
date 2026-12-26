@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Outlet } from 'react-router';
 import Nav from '../components/Nav';
-import { isDemo, loadRuns } from '../data/source';
+import { dataNotice, loadRuns } from '../data/source';
 import type { Run } from '../data/schema';
 import { errorText } from '../export/files';
 import { RunsContext } from './runs-context';
@@ -64,9 +64,9 @@ export default function RunsProvider() {
   }
   return (
     <RunsContext value={value}>
-      {isDemo && (
+      {dataNotice && (
         <aside className="note" aria-label="About this data">
-          <div className="width">Demo data. Every run and number here is invented.</div>
+          <div className="width">{dataNotice}</div>
         </aside>
       )}
       {error && (

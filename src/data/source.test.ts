@@ -15,8 +15,8 @@ describe('loadRuns from the API', () => {
 
   it('fills in what a run does not report', async () => {
     answer([{ id: 'a', stage: 'ready', source: 's3' }]);
-    const { loadRuns, isDemo } = await import('./source');
-    expect(isDemo).toBe(false);
+    const { loadRuns, dataNotice } = await import('./source');
+    expect(dataNotice).toBeNull();
     expect((await loadRuns())[0]).toMatchObject({
       id: 'a',
       tokens: null,
